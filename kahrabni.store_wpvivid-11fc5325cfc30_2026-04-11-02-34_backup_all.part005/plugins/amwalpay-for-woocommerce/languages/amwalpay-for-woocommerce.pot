@@ -1,0 +1,299 @@
+# Copyright (C) 2025 AmwalPay Plugins Team
+# This file is distributed under the GNU General Public License v3.0.
+
+#, fuzzy
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: AmwalPay for WooCommerce 1.0.14\n"
+"Report-Msgid-Bugs-To: Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"POT-Creation-Date: 2025-06-19 15:58+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Domain: amwalpay-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+msgid "AMWAL Payment Gateway for wooCommerce"
+msgstr ""
+
+#. Description of the plugin
+msgid "Amwal Credit Card Payment gateway for woocommerce."
+msgstr ""
+
+#. Author of the plugin
+msgid "Amwal"
+msgstr ""
+
+#. Author of the plugin
+msgid "Enable/Disable"
+msgstr ""
+
+#. Author of the plugin
+msgid "Enable Amwal Pay Gateway"
+msgstr ""
+
+#. Author of the plugin
+msgid "Payment Method - Title"
+msgstr ""
+
+#. Author of the plugin
+msgid "This controls the title which the user sees during checkout."
+msgstr ""
+
+#. Author of the plugin
+msgid "Amwal pay"
+msgstr ""
+
+#. Author of the plugin
+msgid "Amwal Pay"
+msgstr ""
+
+#. Author of the plugin
+msgid "Payment Method - Description"
+msgstr ""
+
+#. Author of the plugin
+msgid "Amwal Payment Gateway for Oman  and supports all card and wallet payment"
+msgstr ""
+
+#. Author of the plugin
+msgid "This controls the description which the user sees during checkout."
+msgstr ""
+
+#. Author of the plugin
+msgid "Payment Method - Logo URL"
+msgstr ""
+
+#. Author of the plugin
+msgid "Add a Logo URL for checkout icon."
+msgstr ""
+
+#. Author of the plugin
+msgid "Environment"
+msgstr ""
+
+#. Author of the plugin
+msgid "Production"
+msgstr ""
+
+#. Author of the plugin
+msgid "SIT"
+msgstr ""
+
+#. Author of the plugin
+msgid "UAT"
+msgstr ""
+
+#. Author of the plugin
+msgid "Select the environment for Amwal PayForm Gateway."
+msgstr ""
+
+#. Author of the plugin
+msgid "Merchant id"
+msgstr ""
+
+#. Author of the plugin
+msgid "Please enter the merchant ID"
+msgstr ""
+
+#. Author of the plugin
+msgid "Terminal id"
+msgstr ""
+
+#. Author of the plugin
+msgid "Please enter Terminal ID of your amwal merchant"
+msgstr ""
+
+#. Author of the plugin
+msgid "Terminal id"
+msgstr ""
+
+#. Author of the plugin
+msgid "Secret key"
+msgstr ""
+
+#. Author of the plugin
+msgid "Please enter  Secret key"
+msgstr ""
+
+#. Author of the plugin
+msgid "Complete order after payment"
+msgstr ""
+
+#. Author of the plugin
+msgid "set order status completed after payment instead of processing"
+msgstr ""
+
+#. Author of the plugin
+msgid "Debug Log"
+msgstr ""
+
+#. Author of the plugin
+msgid "Enable debug log"
+msgstr ""
+
+#. Author of the plugin
+msgid "Log file will be saved in "
+msgstr ""
+
+#. Author of the plugin
+msgid "Sorry, Your order has been failed."
+msgstr ""
+
+#. Author of the plugin
+msgid "Transaction declined."
+msgstr ""
+
+#. Author of the plugin
+msgid "AmwalPay Settings"
+msgstr ""
+
+#. Author of the plugin
+msgid "Sorry, this order is invalid and cannot be paid for."
+msgstr ""
+
+#. Author of the plugin
+msgid "Sorry, AmwalPay plugin requires WooCommerce to be installed and active."
+msgstr ""
+
+#. Author of the plugin
+msgid "AmwalPay for WooCommerce"
+msgstr ""
+
+#. Author of the plugin
+msgid "Apple Pay Certificate"
+msgstr ""
+
+#. Author of the plugin
+msgid "Paste the contents of your Apple Pay certificate here. This certificate is required to enable Apple Pay on your site. Please contact our sales team to obtain your certificate if you haven’t already."
+msgstr ""
+
+#. Author of the plugin
+msgid "Sorry, you are accessing wrong data"
+msgstr ""
+
+#. Author of the plugin
+msgid "AmwalPay Plugin Team"
+msgstr ""
+
+#. Author of the plugin
+msgid "Payment Reference Number"
+msgstr ""
+
+#. Author of the plugin
+msgid "AmwalPay Payment has Failed"
+msgstr ""
+
+#. Author of the plugin
+msgid "Refund failed: "
+msgstr ""
+
+#. Author of the plugin
+msgid "Neither refund nor void is allowed for this transaction."
+msgstr ""
+
+#. Author of the plugin
+msgid "Supported Currencies"
+msgstr ""
+
+#. Author of the plugin
+msgid "Select one or more currencies."
+msgstr ""
+
+#. Author of the plugin
+msgid "Currency Conversion Rates"
+msgstr ""
+
+#. Author of the plugin
+msgid "Add the OMR conversion rates based on the currency selection order, separated by commas. (Example: 0.123, 0.456, 0.789)"
+msgstr ""
+
+#. Author of the plugin
+msgid "Payment Page View"
+msgstr ""
+
+#. Author of the plugin
+msgid "Select the preferred payment view."
+msgstr ""
+
+#. Author of the plugin
+msgid "Onsite Pop Up"
+msgstr ""
+
+#. Author of the plugin
+msgid "Onsite Full Page"
+msgstr ""
+
+#. Author of the plugin
+msgid "Offsite Redirection"
+msgstr ""
+
+#. Author of the plugin
+msgid "Show Product Details on Amwal's Checkout"
+msgstr ""
+
+#. Author of the plugin
+msgid "Discount"
+msgstr ""
+
+#. Author of the plugin
+msgid "Gift Card"
+msgstr ""
+
+#. Author of the plugin
+msgid "Tax"
+msgstr ""
+
+#. Author of the plugin
+msgid "Contact Info Type"
+msgstr ""
+
+#. Author of the plugin
+msgid "Select the preferred contact info type."
+msgstr ""
+
+#. Author of the plugin
+msgid "All"
+msgstr ""
+
+#. Author of the plugin
+msgid "Email Only"
+msgstr ""
+
+#. Author of the plugin
+msgid "Phone Only"
+msgstr ""
+
+#. Author of the plugin
+msgid "None"
+msgstr ""
+
+#. Author of the plugin
+msgid "Show Apple Pay Button on Checkout"
+msgstr ""
+
+#. Author of the plugin
+msgid "AmwalPay"
+msgstr ""
+
+#. Author of the plugin
+msgid "Apple Pay Button Position"
+msgstr ""
+
+#. Author of the plugin
+msgid "Express Checkout"
+msgstr ""
+
+#. Author of the plugin
+msgid "On Bottom"
+msgstr ""
+
+#. Author of the plugin
+msgid "If you have free shipping or one fixed shipping option, use "Express Checkout." If you have more than one shipping option, then use "On Bottom.""
+msgstr ""
+

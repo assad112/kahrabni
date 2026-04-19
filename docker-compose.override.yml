@@ -1,0 +1,77 @@
+services:
+  # Build a custom image that bakes the WordPress files into the container's
+  # ext4 layer. Bind-mounting from Windows host adds 30+ seconds to every
+  # request because each PHP `require` pays NTFS-to-Linux translation cost.
+  # Only uploads/ stays bind-mounted so user-uploaded files survive rebuilds.
+  wordpress:
+    build:
+      context: .
+      dockerfile: docker/wordpress/Dockerfile
+    image: kahrabni/wordpress:local
+    volumes:
+      # Drop the host bind on /var/www/html — files are baked into the image.
+      # Override the parent compose mounts by re-declaring them as anonymous
+      # volumes so the host paths no longer apply.
+      - /var/www/html
+      - /var/www/html/wp-content
+      # These code directories are baked into the image during build.
+      # Keep them on Docker's ext4 layer instead of bind-mounting from the
+      # Windows host, otherwise every uncached request pays a heavy IO tax.
+      - /var/www/html/wp-content/plugins
+      - /var/www/html/wp-content/themes
+      - /var/www/html/wp-content/languages
+      - /var/www/html/wp-content/litespeed
+      - /var/www/html/wp-content/jetpack-waf
+      # Keep uploads on the host so user files persist across rebuilds.
+      - ./kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_all.part005/uploads:/var/www/html/wp-content/uploads
+      # mu-plugins stays bind-mounted so we can iterate without rebuilding.
+      # It's only ~6 files so the filesystem cost is negligible.
+      - ./kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_all.part005/mu-plugins:/var/www/html/wp-content/mu-plugins
+      # object-cache.php drop-in. The /var/www/html/wp-content anonymous
+      # volume above masks whatever the image baked in, so bind-mount the
+      # file explicitly to land it inside wp-content at runtime.
+      - ./docker/wp-content/object-cache.php:/var/www/html/wp-content/object-cache.php:ro
+      # Allow the delivery plugin to invoke the official OpenClaw CLI.
+      - ./openclaw-official:/opt/openclaw-official:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  # Sidecar that pings wp-cron.php every minute. wp-config.php has
+  # DISABLE_WP_CRON enabled so the front-end stays fast; this container is
+  # the only thing that fires scheduled events.
+  wp-cron:
+    image: curlimages/curl:8.10.1
+    container_name: kahrabni-wp-cron
+    restart: unless-stopped
+    depends_on:
+      - wordpress
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        echo "kahrabni wp-cron sidecar starting (1 min interval)";
+        while true; do
+          curl --silent --show-error --fail \
+            --max-time 30 \
+            --user-agent "kahrabni-cron/1.0" \
+            "http://wordpress/wp-cron.php?doing_wp_cron" \
+            > /dev/null || echo "wp-cron call failed at $$(date -u +%FT%TZ)";
+          sleep 60;
+        done
+
+  # Tiny Redis instance for the WordPress object cache. The wordpress
+  # container can pick it up via the redis-cache plugin (already in
+  # wp-content/plugins) once OBJECT_CACHE_HOST is wired in wp-config.php.
+  redis:
+    image: redis:7.4-alpine
+    container_name: kahrabni-redis
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --maxmemory
+      - 128mb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --save
+      - ""
+    sysctls:
+      net.core.somaxconn: 1024

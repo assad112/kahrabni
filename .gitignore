@@ -1,0 +1,18 @@
+bot/.env
+bot/node_modules/
+bot/.wwebjs_auth/
+bot/.wwebjs_cache/
+.chrome-clean/
+.chrome-headless-clean/
+.claude/
+.openclaw-state/
+state/
+kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_all.part001.zip
+kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_all.part002.zip
+kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_all.part003.zip
+kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_all.part004.zip
+kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_all.part005.zip
+New folder/kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_uploads.part001.zip
+New folder/kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_uploads.part002.zip
+New folder/kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_uploads.part003.zip
+New folder/kahrabni.store_wpvivid-11fc5325cfc30_2026-04-11-02-34_backup_uploads.part004.zip

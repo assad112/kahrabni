@@ -1,0 +1,58 @@
+== Changelog ==
+
+This file will contains only old changelogs. For newer versions, you can check readme.txt file.
+
+2026-02-08 - Version 1.0.15
+- Improved the functionality of Apple Pay Express buttons.
+
+2026-01-25 - Version 1.0.14
+- Enhanced the flow of Pay order creation by administrators.
+
+2026-01-11 - Version 1.0.13
+- Improved error handling and addressed overlays for Apple Pay buttons.
+
+2026-01-08 - Version 1.0.12
+- Two Apple Pay button options are now available for merchants, allowing them to select the button through gateway configuration that best meets their needs.
+- Fixed the multicurrency conversion amount for checkout using the Apple Pay button.
+
+2025-12-31 - version 1.0.11
+- Our Gateway is compatible with all types of order items.
+
+2025-12-29 - version 1.0.10
+- By default, order items will be disabled. (fixed)
+
+2025-12-21 - version 1.0.9
+- Incorporated order details into the Amwal checkout process, allowing users to enable or disable this feature through the configuration settings.
+- Introduced an Apple Pay button in the WooCommerce checkout, which users can enable or disable via the configuration settings.
+- Added a contact type option within the configuration, enabling users to manage Amwal's contact information according to their preferences.
+
+2025-08-19 - version 1.0.8
+- Added offsite payment redirection feature
+- Added cloud notification feature
+
+2025-06-23 - version 1.0.7
+- Added payment view type dropdown in admin configuration
+
+2025-06-18 - version 1.0.6
+- Added Saved Cards Feature
+- Added Refund Feature
+- Added Multicurrency Conversion to OMR Feature
+
+2025-05-27 - version 1.0.5
+Fixed the gateway title issue on first order
+
+2025-04-28 - version 1.0.4
+Added more error handling in the callback
+
+
+2025-04-15 - version 1.0.3
+Added textbox area into plugin configuration for adding certificate for Apple Pay
+
+2025-02-20 - version 1.0.2
+added new condition in  callback
+
+2025-02-16 - version 1.0.1
+Fixed the order amount on checkout and made the separate callback
+
+2025-02-02 - version 1.0.0
+Initial release of AmwalPay for WooCommerce

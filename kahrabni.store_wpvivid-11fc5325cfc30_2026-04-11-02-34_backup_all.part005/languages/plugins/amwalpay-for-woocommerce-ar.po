@@ -1,0 +1,228 @@
+# Copyright (C) 2025 AmwalPay Plugins Team
+# This file is distributed under the GNU General Public License v3.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: AmwalPay for WooCommerce 2.4.2\n"
+"Report-Msgid-Bugs-To: https://www.amwal-pay.com\n"
+"POT-Creation-Date: 2023-12-12T08:00:45+00:00\n"
+"PO-Revision-Date: 2025-06-19 15:57+0500\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar_EG\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Domain: amwalpay-for-woocommerce\n"
+
+#. Plugin Name of the plugin
+msgid "AMWAL Payment Gateway for wooCommerce"
+msgstr "بوابة دفع أمول لـ WooCommerce"
+
+#. Description of the plugin
+msgid "Amwal Credit Card Payment gateway for woocommerce."
+msgstr "بوابة دفع بطاقات الائتمان من أمول لـ WooCommerce."
+
+#. Author of the plugin
+msgid "Amwal"
+msgstr "أمول"
+
+#. Author of the plugin
+msgid "Enable/Disable"
+msgstr "تفعيل / تعطيل"
+
+#. Author of the plugin
+msgid "Enable Amwal PayForm Gateway"
+msgstr "تفعيل بوابة دفع أمول PayForm"
+
+#. Author of the plugin
+msgid "Payment Method - Title"
+msgstr "عنوان طريقة الدفع"
+
+#. Author of the plugin
+msgid "This controls the title which the user sees during checkout."
+msgstr "هذا يتحكم في العنوان الذي يراه المستخدم أثناء إتمام الطلب."
+
+#. Author of the plugin
+msgid "Amwal pay"
+msgstr "أمول للدفع"
+
+#. Author of the plugin
+msgid "Amwal Pay"
+msgstr "أمول للدفع"
+
+#. Author of the plugin
+msgid "Payment Method - Description"
+msgstr "وصف طريقة الدفع"
+
+#. Author of the plugin
+msgid "Amwal Payment Gateway for Oman  and supports all card and wallet payment"
+msgstr "بوابة دفع أمول لسلطنة عمان وتدعم جميع بطاقات الدفع والمحافظ الإلكترونية"
+
+#. Author of the plugin
+msgid "This controls the description which the user sees during checkout."
+msgstr "هذا يتحكم في الوصف الذي يراه المستخدم أثناء إتمام الطلب."
+
+#. Author of the plugin
+msgid "Payment Method - Logo URL"
+msgstr "رابط شعار طريقة الدفع"
+
+#. Author of the plugin
+msgid "Add a Logo URL for checkout icon."
+msgstr "أضف رابط شعار لاستخدامه في أيقونة الدفع."
+
+#. Author of the plugin
+msgid "Environment"
+msgstr "البيئة"
+
+#. Author of the plugin
+msgid "Production"
+msgstr "الإنتاج"
+
+#. Author of the plugin
+msgid "SIT"
+msgstr "بيئة SIT"
+
+#. Author of the plugin
+msgid "UAT"
+msgstr "بيئة UAT"
+
+#. Author of the plugin
+msgid "Select the environment for Amwal PayForm Gateway."
+msgstr "اختر البيئة لبوابة أمول PayForm."
+
+#. Author of the plugin
+msgid "Merchant id"
+msgstr "معرّف التاجر"
+
+#. Author of the plugin
+msgid "Please enter the merchant ID"
+msgstr "يرجى إدخال معرّف التاجر"
+
+#. Author of the plugin
+msgid "Terminal id"
+msgstr "معرّف الجهاز"
+
+#. Author of the plugin
+msgid "Please enter Terminal ID of your amwal merchant"
+msgstr "يرجى إدخال معرّف الجهاز الخاص بتاجر أمول"
+
+#. Author of the plugin
+msgid "Secret key"
+msgstr "المفتاح السري"
+
+#. Author of the plugin
+msgid "Please enter  Secret key"
+msgstr "يرجى إدخال المفتاح السري"
+
+#. Author of the plugin
+msgid "Complete order after payment"
+msgstr "إكمال الطلب بعد الدفع"
+
+#. Author of the plugin
+msgid "set order status completed after payment instead of processing"
+msgstr "اضبط حالة الطلب إلى مكتمل بعد الدفع بدلاً من قيد المعالجة"
+
+#. Author of the plugin
+msgid "Debug Log"
+msgstr "سجل التصحيح"
+
+#. Author of the plugin
+msgid "Enable debug log"
+msgstr "تفعيل سجل التصحيح"
+
+#. Author of the plugin
+msgid "Log file will be saved in "
+msgstr "سيتم حفظ ملف السجل في "
+
+#. Author of the plugin
+msgid "Sorry, Your order has been failed."
+msgstr "عذرًا، فشل طلبك."
+
+#. Author of the plugin
+msgid "Transaction declined."
+msgstr "تم رفض المعاملة."
+
+#. Author of the plugin
+msgid "AmwalPay Settings"
+msgstr "إعدادات أمول للدفع"
+
+#. Author of the plugin
+msgid "Sorry, this order is invalid and cannot be paid for."
+msgstr "عذرًا، هذا الطلب غير صالح ولا يمكن الدفع مقابله."
+
+#. Author of the plugin
+msgid "Sorry, AmwalPay plugin requires WooCommerce to be installed and active."
+msgstr ".عذرًا، يتطلب إضافة AmwalPay تثبيت وتفعيل WooCommerce"
+
+#. Author of the plugin
+msgid "AmwalPay for WooCommerce"
+msgstr "أموال باي لـ WooCommerce"
+
+#. Author of the plugin
+msgid "Apple Pay Certificate"
+msgstr "شهادة أبل الدفع"
+
+#. Author of the plugin
+msgid "Paste the contents of your Apple Pay certificate here. This certificate is required to enable Apple Pay on your site. Please contact our sales team to obtain your certificate if you haven’t already."
+msgstr "ألصق محتوى شهادة Apple Pay هنا. هذه الشهادة مطلوبة لتفعيل Apple Pay على موقعك. يُرجى التواصل مع فريق المبيعات للحصول على شهادتك إذا لم تكن قد حصلت عليها بالفعل."
+
+#. Author of the plugin
+msgid "Sorry, you are accessing wrong data"
+msgstr "عذرا، أنت تقوم بالوصول إلى بيانات خاطئة"
+
+#. Author of the plugin
+msgid "AmwalPay Plugin Team"
+msgstr "فريق مكون إضافي لأموال باي"
+
+#. Author of the plugin
+msgid "Payment Reference Number"
+msgstr "الرقم المرجعي للدفع"
+
+#. Author of the plugin
+msgid "AmwalPay Payment has Successful"
+msgstr "تم الدفع عبر AmwalPay بنجاح"
+
+#. Author of the plugin
+msgid "AmwalPay Payment has Failed"
+msgstr "فشلت عملية الدفع عبر AmwalPay"
+
+#. Author of the plugin
+msgid "Refund failed: "
+msgstr "فشل استرداد الأموال: "
+
+#. Author of the plugin
+msgid "Neither refund nor void is allowed for this transaction."
+msgstr "لا يجوز استرداد الأموال أو إبطال هذه المعاملة."
+
+#. Author of the plugin
+msgid "Supported Currencies"
+msgstr "العملات المدعومة"
+
+#. Author of the plugin
+msgid "Select one or more currencies."
+msgstr "حدد عملة واحدة أو أكثر."
+
+#. Author of the plugin
+msgid "Currency Conversion Rates"
+msgstr "أسعار تحويل العملات"
+
+#. Author of the plugin
+msgid "Add the OMR conversion rates based on the currency selection order, separated by commas. (Example: 0.123, 0.456, 0.789)"
+msgstr "أضف أسعار تحويل الريال العماني بناءً على ترتيب اختيار العملة، مفصولة بفواصل. (مثال: 0.123، 0.456، 0.789)"
+
+#. Author of the plugin
+msgid "Payment Page View"
+msgstr "عرض صفحة الدفع"
+
+#. Author of the plugin
+msgid "Select the preferred payment view."
+msgstr "حدد طريقة الدفع المفضلة."
+
+#. Author of the plugin
+msgid "PopUp"
+msgstr "يظهر فجأة"
+
+#. Author of the plugin
+msgid "FullPage"
+msgstr "صفحة كاملة"

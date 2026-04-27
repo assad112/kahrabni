@@ -1,34 +1,27 @@
 const express = require('express');
 const crypto = require('crypto');
+const { handleOrderDelivery } = require('./delivery-service');
 
 const WEBHOOK_SECRET = process.env.WC_WEBHOOK_SECRET || process.env.WOOCOMMERCE_WEBHOOK_SECRET;
 
-/**
- * Format a phone number to WhatsApp format (e.g. 96879123456@c.us)
- * Handles Oman local numbers (8 digits), international format, etc.
- */
 function formatPhone(phone) {
   if (!phone) return null;
 
-  // Remove all non-digits
   let clean = phone.replace(/\D/g, '');
 
-  // Remove leading 00 (international prefix)
   if (clean.startsWith('00')) clean = clean.slice(2);
 
-  // Oman local number: 8 digits starting with 7 or 9
   if (clean.length === 8 && (clean.startsWith('7') || clean.startsWith('9'))) {
-    clean = '968' + clean;
+    clean = `968${clean}`;
   }
 
-  // Remove leading single 0
   if (clean.startsWith('0') && clean.length > 9) {
     clean = clean.slice(1);
   }
 
   if (clean.length < 10) return null;
 
-  return clean + '@c.us';
+  return `${clean}@c.us`;
 }
 
 function buildOrderMessage(order) {
@@ -39,37 +32,37 @@ function buildOrderMessage(order) {
   const status = order.status;
 
   const items = (order.line_items || [])
-    .map(i => `  • ${i.name} × ${i.quantity}`)
+    .map((item) => `  - ${item.name} x ${item.quantity}`)
     .join('\n');
 
   switch (status) {
     case 'processing':
       return (
-        `مرحباً ${name}! 🎉\n\n` +
+        `مرحبا ${name}!\n\n` +
         `تم استلام طلبك رقم *#${orderId}* بنجاح وهو قيد المعالجة.\n` +
-        (items ? `\n📦 الطلب:\n${items}\n` : '') +
-        `\n💰 المجموع: *${total} ${currency}*\n\n` +
-        `سيتم التواصل معك قريباً.\n` +
-        `شكراً لتسوقك من *كهربني* ⚡`
+        (items ? `\nالطلب:\n${items}\n` : '') +
+        `\nالمجموع: *${total} ${currency}*\n\n` +
+        `سيتم التواصل معك قريبا.\n` +
+        `شكرا لتسوقك من *كهربني*`
       );
 
     case 'completed':
       return (
-        `✅ مرحباً ${name}!\n\n` +
+        `مرحبا ${name}!\n\n` +
         `تم إتمام طلبك رقم *#${orderId}* بنجاح.\n` +
-        `شكراً لتسوقك من *كهربني* ⚡`
+        `شكرا لتسوقك من *كهربني*`
       );
 
     case 'on-hold':
       return (
-        `⏸ مرحباً ${name}،\n\n` +
+        `مرحبا ${name}،\n\n` +
         `طلبك رقم *#${orderId}* قيد الانتظار حتى تأكيد الدفع.\n` +
         `للاستفسار تواصل معنا مباشرة.`
       );
 
     case 'cancelled':
       return (
-        `❌ مرحباً ${name}،\n\n` +
+        `مرحبا ${name}،\n\n` +
         `تم إلغاء طلبك رقم *#${orderId}*.\n` +
         `للاستفسار تواصل معنا مباشرة.`
       );
@@ -107,17 +100,14 @@ function startWebhookServer(waClient) {
     })
   );
 
-  // Health check
   app.get('/health', (req, res) => res.json({ ok: true }));
 
-  // WooCommerce order webhook (order.created & order.updated)
   app.post('/webhook/order', async (req, res) => {
     if (!verifyWebhookSignature(req)) {
-      console.log('❌ Rejected webhook: invalid signature');
+      console.log('Rejected webhook: invalid signature');
       return res.sendStatus(401);
     }
 
-    // Acknowledge immediately so WooCommerce doesn't retry
     res.sendStatus(200);
 
     const order = req.body;
@@ -125,28 +115,38 @@ function startWebhookServer(waClient) {
 
     const phone = formatPhone(order.billing?.phone);
     if (!phone) {
-      console.log(`⚠️  Order #${order.id}: no valid phone number`);
+      console.log(`Order #${order.id}: no valid phone number`);
       return;
     }
 
+    try {
+      const deliveryResult = await handleOrderDelivery({ order, phone, waClient });
+      if (deliveryResult.handled) {
+        console.log(`Delivery automation handled order #${order.id} -> ${phone}`);
+        return;
+      }
+    } catch (err) {
+      console.error(`Delivery automation failed for order #${order.id}: ${err.message}`);
+    }
+
     const message = buildOrderMessage(order);
-    if (!message) return; // Status we don't notify about
+    if (!message) return;
 
     try {
       await waClient.sendMessage(phone, message);
-      console.log(`✅ Notified customer for order #${order.id} → ${phone}`);
+      console.log(`Notified customer for order #${order.id} -> ${phone}`);
     } catch (err) {
-      console.error(`❌ Failed to notify order #${order.id}: ${err.message}`);
+      console.error(`Failed to notify order #${order.id}: ${err.message}`);
     }
   });
 
   const port = process.env.PORT || 3000;
   app.listen(port, () => {
-    console.log(`\n🚀 Webhook server running on port ${port}`);
+    console.log(`\nWebhook server running on port ${port}`);
     if (!WEBHOOK_SECRET) {
-      console.log('⚠️  WC_WEBHOOK_SECRET غير موجود، التحقق من التوقيع معطل.');
+      console.log('WC_WEBHOOK_SECRET غير موجود، التحقق من التوقيع معطل.');
     }
-    console.log(`📌 أضف هذا الرابط في WooCommerce webhooks:`);
+    console.log('أضف هذا الرابط في WooCommerce webhooks:');
     console.log(`   http://host.docker.internal:${port}/webhook/order\n`);
   });
 }
